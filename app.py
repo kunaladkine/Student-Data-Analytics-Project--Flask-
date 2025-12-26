@@ -47,7 +47,3 @@ def analyze():
 def chart():
     return send_file("/tmp/chart.png", mimetype="image/png")
 
-
-# ❌ Remove app.run() before deploying to vercel
-# if __name__ == "__main__":
-#     app.run(debug=True)
