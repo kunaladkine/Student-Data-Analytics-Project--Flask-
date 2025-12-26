@@ -5,64 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Analytics Results</title>
 
-  <!-- Bootstrap CDN -->
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-</head>
-<body class="bg-light">
+  <style>
+    body {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      min-height: 100vh;
+      background-attachment: fixed;
+      color: #fff;
+    }
+  </style>
 
-  <nav class="navbar navbar-dark bg-primary mb-4">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar mb-4" style="background: linear-gradient(90deg,#4e54c8,#8f94fb);">
     <div class="container">
-      <a class="navbar-brand" href="/">📊 Student Analytics</a>
+      <a class="navbar-brand text-white" href="/">📊 Student Analytics</a>
     </div>
   </nav>
 
   <div class="container">
-    <div class="row justify-content-center mb-4">
-      <div class="col-md-8">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
 
-        <div class="card shadow p-4 rounded-4">
-          <h3 class="text-center mb-4">Analytics Report</h3>
+        <div class="card shadow-lg p-4 rounded-4 border-0 mb-5"
+             style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: #fff;">
+          <h3 class="text-center mb-4">📈 Analytics Report</h3>
 
           <!-- Average Marks -->
-          <h5 class="fw-bold">📌 Average Marks</h5>
-          <ul class="list-group mb-4">
-            {% for s in subjects %}
-              <li class="list-group-item d-flex justify-content-between">
-                <span>{{ s }}</span> <span>{{ avg[s] }}</span>
+          <div class="mb-4">
+            <h5 class="fw-bold">📌 Average Marks</h5>
+            <ul class="list-group">
+              {% for s in subjects %}
+              <li class="list-group-item d-flex justify-content-between"
+                style="background: rgba(255,255,255,0.15); color:white; border:none;">
+                <span>{{ s }}</span>
+                <span>{{ avg[s] }}</span>
               </li>
-            {% endfor %}
-          </ul>
+              {% endfor %}
+            </ul>
+          </div>
 
           <!-- Highest Marks -->
-          <h5 class="fw-bold">🏆 Highest Marks</h5>
-          <ul class="list-group mb-4">
-            {% for s in subjects %}
-              <li class="list-group-item d-flex justify-content-between">
-                <span>{{ s }}</span> <span>{{ max[s] }}</span>
+          <div class="mb-4">
+            <h5 class="fw-bold">🏆 Highest Marks</h5>
+            <ul class="list-group">
+              {% for s in subjects %}
+              <li class="list-group-item d-flex justify-content-between"
+                style="background: rgba(255,255,255,0.15); color:white; border:none;">
+                <span>{{ s }}</span>
+                <span>{{ max[s] }}</span>
               </li>
-            {% endfor %}
-          </ul>
+              {% endfor %}
+            </ul>
+          </div>
 
           <!-- Lowest Marks -->
-          <h5 class="fw-bold">🔻 Lowest Marks</h5>
-          <ul class="list-group mb-4">
-            {% for s in subjects %}
-              <li class="list-group-item d-flex justify-content-between">
-                <span>{{ s }}</span> <span>{{ min[s] }}</span>
+          <div class="mb-4">
+            <h5 class="fw-bold">🔻 Lowest Marks</h5>
+            <ul class="list-group">
+              {% for s in subjects %}
+              <li class="list-group-item d-flex justify-content-between"
+                style="background: rgba(255,255,255,0.15); color:white; border:none;">
+                <span>{{ s }}</span>
+                <span>{{ min[s] }}</span>
               </li>
-            {% endfor %}
-          </ul>
+              {% endfor %}
+            </ul>
+          </div>
 
           <!-- Chart -->
-          <h5 class="fw-bold mt-4">📈 Performance Chart</h5>
-          <div class="text-center">
-            <img src="/chart" class="img-fluid rounded shadow" alt="Chart">
+          <h5 class="fw-bold">📊 Performance Chart</h5>
+          <div class="text-center my-3">
+            <img src="/chart" class="img-fluid rounded shadow" alt="Chart" style="border:4px solid rgba(255,255,255,0.3);">
           </div>
 
           <!-- Back Button -->
           <div class="text-center mt-4">
-            <a href="/" class="btn btn-secondary">🔙 Upload Another File</a>
+            <a href="/" class="btn btn-lg px-4"
+               style="background: linear-gradient(90deg,#ff9966,#ff5e62); border: none; color:white;">
+              🔙 Upload Another File
+            </a>
           </div>
 
         </div>
